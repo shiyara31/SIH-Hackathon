@@ -1,4 +1,4 @@
-// ResQLink Unified Store & LocalStorage Sync System
+// RespondPlatform Unified Store & LocalStorage Sync System
 
 const STORAGE_KEY = 'resqlink_requests';
 
@@ -124,8 +124,10 @@ class RequestStore {
 
     notifyChange() {
         window.dispatchEvent(new Event('resqlink_data_updated'));
+        window.dispatchEvent(new Event('respondplatform_data_updated'));
     }
 }
 
 const store = new RequestStore();
 window.resqlinkStore = store;
+window.respondplatformStore = store;
