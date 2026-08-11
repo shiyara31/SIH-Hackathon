@@ -1,24 +1,24 @@
-/* Unified Dashboard Styling - Matching Image 1 */
+/* Unified Dashboard Styling */
 
 body {
-    background-color: #f1f5f9;
-    color: #1e293b;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
     margin: 0;
     padding: 0;
 }
 
 /* Top Dark Navbar */
 .nav-bar {
-    background-color: #1a2332;
-    padding: 12px 28px;
+    background-color: var(--nav-bg);
+    padding: 14px 28px;
     display: flex;
     gap: 24px;
     align-items: center;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid var(--border-main);
 }
 
 .nav-link {
-    color: #94a3b8;
+    color: var(--nav-text);
     font-size: 0.9rem;
     font-weight: 500;
     transition: color 0.2s ease;
@@ -26,7 +26,7 @@ body {
 }
 
 .nav-link:hover {
-    color: #ffffff;
+    color: var(--nav-text-active);
 }
 
 /* Container */
@@ -45,25 +45,27 @@ body {
 .header h1 {
     font-size: 2.2rem;
     font-weight: 700;
-    color: #0f172a;
+    color: var(--text-primary);
     margin-bottom: 8px;
     letter-spacing: -0.5px;
 }
 
 .header p {
     font-size: 1rem;
-    color: #64748b;
+    color: var(--text-muted);
     font-weight: 400;
 }
 
 /* Tab Filter Pill Bar */
 .tabs {
     display: inline-flex;
-    background-color: #e2e8f0;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-main);
     padding: 5px;
     border-radius: 12px;
     margin-bottom: 30px;
     gap: 4px;
+    box-shadow: var(--card-shadow);
 }
 
 .tab-btn {
@@ -71,19 +73,19 @@ body {
     border-radius: 8px;
     font-size: 0.9rem;
     font-weight: 600;
-    color: #64748b;
+    color: var(--text-secondary);
     background: transparent;
     transition: all 0.2s ease;
 }
 
 .tab-btn:hover {
-    color: #1e293b;
+    color: var(--text-primary);
 }
 
 .tab-btn.active {
-    background-color: #ffffff;
-    color: #0f172a;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    background-color: #3b82f6;
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
 }
 
 /* Controls Section: Search & Stat Cards */
@@ -104,17 +106,21 @@ body {
     width: 100%;
     padding: 16px 22px;
     border-radius: 9999px;
-    border: 1px solid #e2e8f0;
-    background-color: #ffffff;
+    border: 1px solid var(--border-main);
+    background-color: var(--bg-card);
     font-size: 0.95rem;
-    color: #1e293b;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+    color: var(--text-primary);
+    box-shadow: var(--card-shadow);
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-box input::placeholder {
+    color: var(--text-muted);
 }
 
 .search-box input:focus {
     border-color: #3b82f6;
-    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
 }
 
 .stats-summary {
@@ -123,15 +129,16 @@ body {
 }
 
 .stat-card {
-    background-color: #ffffff;
+    background-color: var(--bg-card);
     padding: 14px 22px;
     border-radius: 12px;
     min-width: 140px;
     display: flex;
     flex-direction: column;
     gap: 6px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-    border-top: 4px solid #cbd5e1;
+    box-shadow: var(--card-shadow);
+    border: 1px solid var(--border-main);
+    border-top: 4px solid var(--border-main);
     transition: transform 0.2s ease;
 }
 
@@ -150,7 +157,7 @@ body {
 .stat-label {
     font-size: 0.7rem;
     font-weight: 700;
-    color: #64748b;
+    color: var(--text-muted);
     letter-spacing: 0.5px;
     text-transform: uppercase;
 }
@@ -158,7 +165,7 @@ body {
 .stat-value {
     font-size: 1.8rem;
     font-weight: 700;
-    color: #0f172a;
+    color: var(--text-primary);
     line-height: 1;
 }
 
@@ -168,33 +175,32 @@ body {
 }
 
 .empty-state {
-    background-color: #ffffff;
-    border: 2px dashed #cbd5e1;
+    background-color: var(--bg-card);
+    border: 2px dashed var(--border-main);
     border-radius: 16px;
     padding: 60px 20px;
     text-align: center;
-    color: #64748b;
+    color: var(--text-muted);
     font-size: 0.95rem;
 }
 
 /* Request Feed Card */
 .request-card {
-    background-color: #ffffff;
-    border: 1px solid #e2e8f0;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-main);
     border-radius: 14px;
     padding: 20px;
     margin-bottom: 16px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    box-shadow: var(--card-shadow);
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
     gap: 16px;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.3s ease;
 }
 
 .request-card:hover {
-    border-color: #cbd5e1;
-    box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+    border-color: var(--border-focus);
 }
 
 .request-info {
@@ -211,12 +217,12 @@ body {
 .request-title {
     font-size: 1.05rem;
     font-weight: 600;
-    color: #0f172a;
+    color: var(--text-primary);
 }
 
 .request-message {
     font-size: 0.95rem;
-    color: #334155;
+    color: var(--text-secondary);
     margin-bottom: 12px;
 }
 
@@ -224,7 +230,7 @@ body {
     display: flex;
     gap: 16px;
     font-size: 0.8rem;
-    color: #64748b;
+    color: var(--text-muted);
     align-items: center;
 }
 

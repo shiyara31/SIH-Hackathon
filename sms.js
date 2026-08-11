@@ -6,6 +6,26 @@ document.addEventListener('DOMContentLoaded', () => {
     const locationInput = document.getElementById('sms-location');
     const pendingCounter = document.getElementById('sms-pending-counter');
     const smsFeed = document.getElementById('sms-feed');
+    const copyTollFreeBtn = document.getElementById('btn-copy-tollfree');
+
+    if (copyTollFreeBtn) {
+        copyTollFreeBtn.addEventListener('click', () => {
+            const tollFreeNum = '1800-112-0112';
+            navigator.clipboard.writeText(tollFreeNum).then(() => {
+                const originalText = copyTollFreeBtn.innerHTML;
+                copyTollFreeBtn.innerHTML = '<span>✓ Copied!</span>';
+                copyTollFreeBtn.style.borderColor = '#10b981';
+                copyTollFreeBtn.style.color = '#10b981';
+                setTimeout(() => {
+                    copyTollFreeBtn.innerHTML = originalText;
+                    copyTollFreeBtn.style.borderColor = '';
+                    copyTollFreeBtn.style.color = '';
+                }, 2000);
+            }).catch(err => {
+                alert('Toll-Free Helpline Number: ' + tollFreeNum);
+            });
+        });
+    }
 
     const kwPills = document.querySelectorAll('.kw-pill');
 

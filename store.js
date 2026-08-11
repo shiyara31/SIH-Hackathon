@@ -131,3 +131,38 @@ class RequestStore {
 const store = new RequestStore();
 window.resqlinkStore = store;
 window.respondplatformStore = store;
+
+// Global Multi-Theme Manager for RespondPlatform
+(function() {
+    const THEME_KEY = 'respondplatform_theme';
+    
+    function applyTheme(theme) {
+        if (!theme) theme = 'nordic';
+        document.documentElement.setAttribute('data-theme', theme);
+        if (document.body) document.body.setAttribute('data-theme', theme);
+        localStorage.setItem(THEME_KEY, theme);
+        
+        document.querySelectorAll('.theme-select').forEach(select => {
+            select.value = theme;
+        });
+    }
+
+    function initTheme() {
+        const savedTheme = localStorage.getItem(THEME_KEY) || 'nordic';
+        applyTheme(savedTheme);
+    }
+
+    // Apply as early as possible
+    initTheme();
+
+    document.addEventListener('DOMContentLoaded', () => {
+        initTheme();
+        document.querySelectorAll('.theme-select').forEach(select => {
+            select.addEventListener('change', (e) => {
+                applyTheme(e.target.value);
+            });
+        });
+    });
+})();
+
+

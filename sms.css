@@ -1,8 +1,8 @@
-/* SMS Dashboard Dark Theme Styling - Matching Image 3 */
+/* SMS Dashboard Theme Styling */
 
-body.dark-theme {
-    background-color: #0b1329;
-    color: #f8fafc;
+body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
     margin: 0;
     padding: 0;
 }
@@ -37,13 +37,13 @@ body.dark-theme {
 .brand-name {
     font-size: 2.5rem;
     font-weight: 700;
-    color: #ffffff;
+    color: var(--text-primary);
     letter-spacing: -0.5px;
 }
 
 .brand-subtitle {
     font-size: 1rem;
-    color: #94a3b8;
+    color: var(--text-muted);
     margin-bottom: 24px;
 }
 
@@ -51,6 +51,8 @@ body.dark-theme {
     display: inline-flex;
     gap: 12px;
     align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
 }
 
 .pill-btn {
@@ -58,16 +60,17 @@ body.dark-theme {
     border-radius: 9999px;
     font-size: 0.88rem;
     font-weight: 600;
-    color: #94a3b8;
-    background-color: #131f37;
-    border: 1px solid #1f2d48;
+    color: var(--text-secondary);
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-main);
     text-decoration: none;
     transition: all 0.2s ease;
+    box-shadow: var(--card-shadow);
 }
 
 .pill-btn:hover {
-    color: #ffffff;
-    border-color: #38bdf8;
+    color: var(--text-primary);
+    border-color: var(--border-focus);
 }
 
 .pill-btn.highlight {
@@ -81,14 +84,15 @@ body.dark-theme {
     background-color: #2563eb;
 }
 
-/* Dark Cards */
+/* Dark/Light Flexible Cards */
 .dark-card {
-    background-color: #131f37;
-    border: 1px solid #1f2d48;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-main);
     border-radius: 16px;
     padding: 28px;
     margin-bottom: 32px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    box-shadow: var(--card-shadow);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
 .card-title {
@@ -101,7 +105,7 @@ body.dark-theme {
 .card-title h2 {
     font-size: 1.25rem;
     font-weight: 700;
-    color: #ffffff;
+    color: var(--text-primary);
 }
 
 .card-title .icon {
@@ -130,19 +134,20 @@ body.dark-theme {
     width: 100%;
     padding: 14px 18px;
     border-radius: 10px;
-    background-color: #0b1329;
-    border: 1px solid #1e2d4a;
-    color: #f8fafc;
+    background-color: var(--bg-input);
+    border: 1px solid var(--border-main);
+    color: var(--text-primary);
     font-size: 0.95rem;
-    transition: border-color 0.2s ease;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .sms-form input::placeholder {
-    color: #64748b;
+    color: var(--text-muted);
 }
 
 .sms-form input:focus {
-    border-color: #3b82f6;
+    border-color: var(--border-focus);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
 }
 
 .btn-send-sms {
@@ -170,25 +175,30 @@ body.dark-theme {
     align-items: center;
     gap: 10px;
     font-size: 0.8rem;
-    color: #94a3b8;
+    color: var(--text-muted);
     flex-wrap: wrap;
 }
 
 .kw-pill {
     background-color: rgba(59, 130, 246, 0.1);
-    color: #38bdf8;
-    border: 1px solid rgba(56, 189, 248, 0.2);
-    padding: 3px 10px;
+    color: #2563eb;
+    border: 1px solid rgba(59, 130, 246, 0.25);
+    padding: 4px 12px;
     border-radius: 6px;
-    font-size: 0.75rem;
+    font-size: 0.78rem;
     font-weight: 600;
     cursor: pointer;
     transition: all 0.2s ease;
 }
 
+[data-theme="dark"] .kw-pill {
+    color: #38bdf8;
+    background-color: rgba(56, 189, 248, 0.15);
+}
+
 .kw-pill:hover {
     background-color: rgba(59, 130, 246, 0.25);
-    color: #ffffff;
+    color: #1d4ed8;
 }
 
 /* Live Requests Dashboard Section */
@@ -212,39 +222,42 @@ body.dark-theme {
 .section-title h2 {
     font-size: 1.25rem;
     font-weight: 700;
-    color: #ffffff;
+    color: var(--text-primary);
 }
 
 .pending-pill {
-    background-color: #1a2942;
-    border: 1px solid #273b5c;
-    color: #94a3b8;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-main);
+    color: var(--text-muted);
     padding: 6px 16px;
     border-radius: 9999px;
     font-size: 0.82rem;
     font-weight: 600;
+    box-shadow: var(--card-shadow);
 }
 
 .dark-empty-state {
-    border: 2px dashed #1e2d4a;
+    background-color: var(--bg-card);
+    border: 2px dashed var(--border-main);
     border-radius: 16px;
     padding: 60px 20px;
     text-align: center;
-    color: #64748b;
+    color: var(--text-muted);
     font-size: 0.95rem;
 }
 
 .sms-card-item {
-    background-color: #131f37;
-    border: 1px solid #1f2d48;
-    border-left: 4px solid #10b981;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-main);
+    border-left: 5px solid #10b981;
     border-radius: 14px;
     padding: 24px;
     margin-bottom: 20px;
     display: flex;
     flex-direction: column;
     gap: 16px;
-    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    box-shadow: var(--card-shadow);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
 .sms-card-top {
@@ -254,8 +267,6 @@ body.dark-theme {
 }
 
 .category-tag {
-    background-color: #27354d;
-    color: #f8fafc;
     padding: 5px 16px;
     font-size: 0.75rem;
     font-weight: 700;
@@ -265,14 +276,14 @@ body.dark-theme {
 }
 
 .sms-timestamp {
-    color: #94a3b8;
+    color: var(--text-muted);
     font-size: 0.85rem;
 }
 
 .sms-quoted-msg {
     font-size: 1.2rem;
     font-weight: 600;
-    color: #ffffff;
+    color: var(--text-primary);
     margin: 4px 0;
 }
 
@@ -281,19 +292,23 @@ body.dark-theme {
     justify-content: space-between;
     align-items: center;
     font-size: 0.9rem;
-    color: #94a3b8;
+    color: var(--text-secondary);
     flex-wrap: wrap;
     gap: 10px;
 }
 
 .assigned-label strong {
-    color: #ffffff;
+    color: var(--text-primary);
     font-weight: 600;
 }
 
 .location-label .loc-name {
-    color: #38bdf8;
+    color: #2563eb;
     font-weight: 600;
+}
+
+[data-theme="dark"] .location-label .loc-name {
+    color: #38bdf8;
 }
 
 .sms-actions-row {
@@ -365,6 +380,6 @@ body.dark-theme {
     width: 100%;
     border-radius: 12px;
     overflow: hidden;
-    border: 1px solid #1f2d48;
+    border: 1px solid var(--border-main);
     z-index: 1;
 }

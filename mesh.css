@@ -1,8 +1,8 @@
-/* Mesh Simulator Styling - Matching Image 2 */
+/* Mesh Simulator Styling */
 
 body {
-    background-color: #f8fafc;
-    color: #1e293b;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
     margin: 0;
     padding: 0;
 }
@@ -21,14 +21,14 @@ body {
 .mesh-header h1 {
     font-size: 2.4rem;
     font-weight: 700;
-    color: #0f172a;
+    color: var(--text-primary);
     margin-bottom: 8px;
     letter-spacing: -0.5px;
 }
 
 .mesh-header p {
     font-size: 1.05rem;
-    color: #64748b;
+    color: var(--text-muted);
 }
 
 /* 3-Column Grid Layout */
@@ -46,19 +46,20 @@ body {
 }
 
 .card {
-    background: #ffffff;
+    background: var(--bg-card);
     border-radius: 16px;
     padding: 24px;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
-    border: 1px solid #f1f5f9;
+    box-shadow: var(--card-shadow);
+    border: 1px solid var(--border-main);
     display: flex;
     flex-direction: column;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
 .card h2 {
     font-size: 0.8rem;
     font-weight: 700;
-    color: #64748b;
+    color: var(--text-muted);
     letter-spacing: 0.8px;
     margin-bottom: 20px;
     text-transform: uppercase;
@@ -69,24 +70,26 @@ body {
     width: 100%;
     padding: 14px;
     border-radius: 10px;
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--border-main);
+    background-color: var(--bg-input);
     font-size: 0.9rem;
     resize: none;
-    color: #1e293b;
+    color: var(--text-primary);
     margin-bottom: 12px;
 }
 
 .citizen-card textarea::placeholder {
-    color: #94a3b8;
+    color: var(--text-muted);
 }
 
 .citizen-card input {
     width: 100%;
     padding: 12px 14px;
     border-radius: 10px;
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--border-main);
+    background-color: var(--bg-input);
     font-size: 0.9rem;
-    color: #1e293b;
+    color: var(--text-primary);
     margin-bottom: 16px;
 }
 
@@ -125,8 +128,8 @@ body {
 }
 
 .node-box {
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
+    background: var(--bg-main);
+    border: 1px solid var(--border-main);
     border-radius: 12px;
     padding: 16px 12px;
     flex: 1;
@@ -138,7 +141,7 @@ body {
 }
 
 .node-box.active-hop {
-    background: rgba(99, 102, 241, 0.1);
+    background: rgba(99, 102, 241, 0.15);
     border-color: #6366f1;
     transform: scale(1.08);
     box-shadow: 0 0 16px rgba(99, 102, 241, 0.3);
@@ -151,11 +154,11 @@ body {
 .node-name {
     font-size: 0.8rem;
     font-weight: 600;
-    color: #475569;
+    color: var(--text-secondary);
 }
 
 .hop-arrow {
-    color: #cbd5e1;
+    color: var(--text-muted);
     font-size: 1.1rem;
     transition: color 0.3s ease, transform 0.3s ease;
 }
@@ -166,12 +169,13 @@ body {
 }
 
 .mesh-status-pill {
-    background: #f1f5f9;
+    background: var(--bg-main);
+    border: 1px solid var(--border-main);
     padding: 12px 20px;
     border-radius: 9999px;
     font-size: 0.85rem;
     font-weight: 600;
-    color: #64748b;
+    color: var(--text-muted);
     margin-top: 20px;
 }
 
@@ -225,7 +229,7 @@ body {
 .previous-requests-section h2 {
     font-size: 0.8rem;
     font-weight: 700;
-    color: #64748b;
+    color: var(--text-muted);
     letter-spacing: 0.8px;
     margin-bottom: 16px;
     text-transform: uppercase;
@@ -236,8 +240,8 @@ body {
 }
 
 .mesh-card-item {
-    background-color: #ffffff;
-    border: 1px solid #e2e8f0;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-main);
     border-radius: 12px;
     padding: 16px 20px;
     margin-bottom: 12px;
@@ -245,16 +249,17 @@ body {
     justify-content: space-between;
     align-items: center;
     gap: 16px;
+    box-shadow: var(--card-shadow);
 }
 
 .mesh-card-info p {
     font-size: 0.95rem;
     font-weight: 500;
-    color: #1e293b;
+    color: var(--text-primary);
     margin-bottom: 4px;
 }
 
 .mesh-card-meta {
     font-size: 0.8rem;
-    color: #64748b;
+    color: var(--text-muted);
 }
