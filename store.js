@@ -163,6 +163,18 @@ window.respondplatformStore = store;
             });
         });
     });
-})();
+// WhatsApp Emergency Configuration
+// Replace 'YOUR_PHONE_NUMBER' with your target WhatsApp number later (e.g. '919876543210')
+window.WHATSAPP_NUMBER = 'YOUR_PHONE_NUMBER';
+window.WHATSAPP_TEXT = 'HELP EMERGENCY - RespondPlatform Disaster Support';
+
+window.openWhatsAppEmergency = function(customText) {
+    const phone = (window.WHATSAPP_NUMBER && window.WHATSAPP_NUMBER !== 'YOUR_PHONE_NUMBER') ? window.WHATSAPP_NUMBER : '';
+    const textMsg = encodeURIComponent(customText || window.WHATSAPP_TEXT);
+    
+    let waUrl = phone ? `https://wa.me/${phone}?text=${textMsg}` : `https://api.whatsapp.com/send?text=${textMsg}`;
+    window.open(waUrl, '_blank');
+};
+
 
 

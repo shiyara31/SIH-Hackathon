@@ -363,6 +363,60 @@ input, textarea, select {
     color: #38bdf8;
 }
 
+/* WhatsApp Button & Floating Widget */
+.btn-tf-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+    color: #ffffff !important;
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    box-shadow: 0 4px 14px rgba(37, 211, 102, 0.4);
+    transition: all 0.2s ease;
+    text-decoration: none !important;
+    cursor: pointer;
+    border: none;
+}
+
+.btn-tf-whatsapp:hover {
+    background: linear-gradient(135deg, #20bd5a 0%, #0e7065 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(37, 211, 102, 0.55);
+}
+
+.floating-whatsapp-btn {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 9999;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+    color: #ffffff !important;
+    padding: 12px 20px;
+    border-radius: 9999px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    box-shadow: 0 8px 24px rgba(37, 211, 102, 0.45);
+    text-decoration: none !important;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+    border: none;
+}
+
+.floating-whatsapp-btn:hover {
+    transform: scale(1.06) translateY(-3px);
+    box-shadow: 0 12px 30px rgba(37, 211, 102, 0.65);
+}
+
+.floating-whatsapp-btn .wa-icon {
+    font-size: 1.3rem;
+}
+
 /* Category Specific Tag Colors */
 .tag-medical {
     background-color: rgba(239, 68, 68, 0.12) !important;

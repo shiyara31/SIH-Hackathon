@@ -56,6 +56,9 @@
                 <a href="tel:18001120112" class="btn-tf-call">
                     <span>📞 Call Helpline</span>
                 </a>
+                <button type="button" class="btn-tf-whatsapp" onclick="window.openWhatsAppEmergency()">
+                    <span>💬 WhatsApp Helpline</span>
+                </button>
                 <button type="button" class="btn-tf-copy" id="btn-copy-tollfree">
                     <span>📋 Copy Number</span>
                 </button>
@@ -117,6 +120,12 @@
             <div id="relief-map" class="map-container"></div>
         </div>
     </div>
+
+    <!-- Floating WhatsApp Emergency Button -->
+    <button type="button" class="floating-whatsapp-btn" onclick="window.openWhatsAppEmergency()" title="Contact Disaster Support via WhatsApp">
+        <span class="wa-icon">💬</span>
+        <span>WhatsApp Support</span>
+    </button>
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="store.js"></script>
