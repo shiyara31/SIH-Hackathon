@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beacon Portal | ResQLink</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="beacon.css">
+</head>
+<body>
+    <div class="top-nav">
+        <a href="index.html" class="top-link">← SMS Dashboard</a>
+        <a href="mesh.html" class="top-link">Mesh Simulator →</a>
+        <a href="unified.html" class="top-link highlight">Unified Dashboard →</a>
+    </div>
+
+    <div class="beacon-container">
+        <header class="beacon-header">
+            <h1>Emergency Beacon Portal</h1>
+            <p>Offline Captive Hotspot & BLE Signal Broadcaster for Emergency Zones</p>
+        </header>
+
+        <div class="beacon-grid">
+            <!-- Left: Beacon Signal Generator -->
+            <div class="card beacon-card">
+                <h2>BROADCAST EMERGENCY BEACON</h2>
+                <div class="beacon-radar-box">
+                    <div class="radar-circle pulse"></div>
+                    <div class="radar-icon">📡</div>
+                    <div class="radar-status">Hotspot Signal Active: 2.4 GHz / BLE</div>
+                </div>
+
+                <div class="form-group">
+                    <input type="text" id="beacon-name" placeholder="Your Name / Unit ID (e.g. Shelter Alpha)">
+                </div>
+                <div class="form-group">
+                    <select id="beacon-category">
+                        <option value="MEDICAL">Medical Emergency</option>
+                        <option value="FOOD">Food / Clean Water Needs</option>
+                        <option value="FLOOD">Flood / Water Trap</option>
+                        <option value="RESCUE">Structural Collapse / Rescue</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <input type="text" id="beacon-location" placeholder="Location / GPS (e.g., North Hill Sector 3)">
+                </div>
+                <div class="form-group">
+                    <textarea id="beacon-notes" placeholder="Additional emergency notes..." rows="3"></textarea>
+                </div>
+                <button id="send-beacon-btn" class="btn-beacon-submit">Broadcast Beacon SOS</button>
+            </div>
+
+            <!-- Right: Active Local Beacons List -->
+            <div class="card beacon-list-card">
+                <h2>ACTIVE BEACON BROADCASTS</h2>
+                <div id="beacon-signals-list" class="beacon-feed">
+                    <div class="empty-state">
+                        <p>No active beacon signals detected.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="store.js"></script>
+    <script src="beacon.js"></script>
+</body>
+</html>

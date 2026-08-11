@@ -1,0 +1,205 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&display=swap');
+
+:root {
+    --font-main: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'Fira Code', monospace;
+    
+    /* Primary brand colors */
+    --primary-blue: #3b82f6;
+    --primary-blue-hover: #2563eb;
+    --primary-purple: #6366f1;
+    --accent-red: #ef4444;
+    --accent-yellow: #f59e0b;
+    --accent-green: #10b981;
+    
+    /* Dark Theme (SMS & Unified Header) */
+    --bg-dark-main: #0b1329;
+    --bg-dark-card: #131f37;
+    --bg-dark-input: #1a2744;
+    --border-dark: #243456;
+    --text-dark-primary: #f8fafc;
+    --text-dark-secondary: #94a3b8;
+    
+    /* Light Theme (Unified & Mesh) */
+    --bg-light-main: #f1f5f9;
+    --bg-light-card: #ffffff;
+    --border-light: #e2e8f0;
+    --text-light-primary: #1e293b;
+    --text-light-secondary: #64748b;
+    
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+    --radius-full: 9999px;
+    
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+    --shadow-lg: 0 10px 25px rgba(0,0,0,0.12);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-light-main);
+    color: var(--text-light-primary);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Top Navigation Bar */
+.top-nav {
+    padding: 16px 36px;
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    width: 100%;
+}
+
+.top-link {
+    color: #6366f1;
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.top-link:hover {
+    color: #4f46e5;
+    text-decoration: underline;
+}
+
+.top-link.highlight {
+    background-color: #6366f1;
+    color: #ffffff !important;
+    padding: 8px 18px;
+    border-radius: 10px;
+    margin-left: auto;
+    font-weight: 600;
+    box-shadow: 0 4px 14px rgba(99, 102, 241, 0.25);
+    transition: all 0.2s ease;
+    text-decoration: none !important;
+}
+
+.top-link.highlight:hover {
+    background-color: #4f46e5;
+    box-shadow: 0 6px 18px rgba(99, 102, 241, 0.35);
+    transform: translateY(-1px);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: var(--font-main);
+    cursor: pointer;
+    border: none;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+input, textarea, select {
+    font-family: var(--font-main);
+    outline: none;
+}
+
+/* Badges & Pills */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: var(--radius-full);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.badge-sms {
+    background: rgba(59, 130, 246, 0.15);
+    color: #3b82f6;
+    border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+.badge-mesh {
+    background: rgba(99, 102, 241, 0.15);
+    color: #6366f1;
+    border: 1px solid rgba(99, 102, 241, 0.3);
+}
+
+.badge-beacon {
+    background: rgba(236, 72, 153, 0.15);
+    color: #ec4899;
+    border: 1px solid rgba(236, 72, 153, 0.3);
+}
+
+.badge-pending {
+    background: rgba(245, 158, 11, 0.15);
+    color: #f59e0b;
+    border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.badge-completed {
+    background: rgba(16, 185, 129, 0.15);
+    color: #10b981;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+/* Animations */
+@keyframes pulseGlow {
+    0% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.05); opacity: 1; }
+    100% { transform: scale(1); opacity: 0.8; }
+}
+
+@keyframes signalRipple {
+    0% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.4); }
+    70% { box-shadow: 0 0 0 15px rgba(99, 102, 241, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0); }
+}
+
+/* Category Specific Color Codes */
+.tag-medical {
+    background-color: rgba(239, 68, 68, 0.18) !important;
+    color: #f87171 !important;
+    border: 1px solid rgba(239, 68, 68, 0.4) !important;
+}
+
+.tag-food {
+    background-color: rgba(245, 158, 11, 0.18) !important;
+    color: #fbbf24 !important;
+    border: 1px solid rgba(245, 158, 11, 0.4) !important;
+}
+
+.tag-flood {
+    background-color: rgba(6, 182, 212, 0.18) !important;
+    color: #38bdf8 !important;
+    border: 1px solid rgba(6, 182, 212, 0.4) !important;
+}
+
+.tag-rescue {
+    background-color: rgba(168, 85, 247, 0.18) !important;
+    color: #c084fc !important;
+    border: 1px solid rgba(168, 85, 247, 0.4) !important;
+}
+
+.tag-general {
+    background-color: rgba(100, 116, 139, 0.2) !important;
+    color: #cbd5e1 !important;
+    border: 1px solid rgba(100, 116, 139, 0.4) !important;
+}
+
+/* Card Left Accent Colors */
+.card-border-medical { border-left-color: #ef4444 !important; }
+.card-border-food { border-left-color: #f59e0b !important; }
+.card-border-flood { border-left-color: #06b6d4 !important; }
+.card-border-rescue { border-left-color: #a855f7 !important; }
+.card-border-general { border-left-color: #64748b !important; }

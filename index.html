@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RespondPlatform | SMS Disaster Coordination</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="sms.css">
+</head>
+
+<body class="dark-theme">
+    <div class="sms-container">
+        <!-- Header -->
+        <header class="sms-header">
+            <div class="brand">
+                <span class="red-dot"></span>
+                <span class="brand-name">ResQLink</span>
+            </div>
+            <p class="brand-subtitle">SMS-Based Disaster Coordination</p>
+
+            <div class="nav-pills">
+                <a href="mesh.html" class="pill-btn">Mesh Network</a>
+                <a href="beacon.html" class="pill-btn">Beacon Portal</a>
+                <a href="unified.html" class="pill-btn highlight">Unified Dashboard →</a>
+            </div>
+        </header>
+
+        <!-- Section 1: Simulate SMS Input -->
+        <div class="card dark-card input-section">
+            <div class="card-title">
+                <span class="icon">📲</span>
+                <h2>Simulate SMS Input</h2>
+            </div>
+            <div class="sms-form">
+                <div class="input-group flex-2">
+                    <input type="text" id="sms-message" placeholder="Message (e.g. HELP MEDICAL)">
+                </div>
+                <div class="input-group flex-1">
+                    <input type="text" id="sms-location" placeholder="Location">
+                </div>
+                <button id="send-sms-btn" class="btn-send-sms">Send SMS</button>
+            </div>
+            <div class="keyword-hints">
+                <span>Try keywords like:</span>
+                <button class="kw-pill" data-kw="MEDICAL">MEDICAL</button>
+                <button class="kw-pill" data-kw="FOOD">FOOD</button>
+                <button class="kw-pill" data-kw="FLOOD">FLOOD</button>
+                <button class="kw-pill" data-kw="RESCUE">RESCUE</button>
+            </div>
+        </div>
+
+        <!-- Section 2: Live Requests Dashboard -->
+        <div class="dashboard-section">
+            <div class="section-header">
+                <div class="section-title">
+                    <span class="icon">📊</span>
+                    <h2>Live Requests Dashboard</h2>
+                </div>
+                <span id="sms-pending-counter" class="pending-pill">0 Pending</span>
+            </div>
+
+            <div id="sms-feed" class="sms-feed-container">
+                <div class="dark-empty-state">
+                    <p>No active requests. Waiting for incoming SMS...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 3: Relief Zone Map -->
+        <div class="card dark-card map-section">
+            <div class="card-title">
+                <span class="icon">🗺️</span>
+                <h2>Relief Zone Map</h2>
+            </div>
+            <div id="relief-map" class="map-container"></div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="store.js"></script>
+    <script src="sms.js"></script>
+</body>
+
+</html>

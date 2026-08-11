@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mesh Simulator | ResQLink</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="mesh.css">
+</head>
+<body>
+    <div class="top-nav">
+        <a href="index.html" class="top-link">← SMS Dashboard</a>
+        <a href="beacon.html" class="top-link">Beacon Portal →</a>
+        <a href="unified.html" class="top-link highlight">Unified Dashboard →</a>
+    </div>
+
+    <div class="mesh-container">
+        <header class="mesh-header">
+            <h1>Mesh Disaster Communication</h1>
+            <p>Visualizing resilient multi-hop communication in disaster zones</p>
+        </header>
+
+        <div class="mesh-grid">
+            <!-- Column 1: Citizen Request Form -->
+            <div class="card citizen-card">
+                <h2>CITIZEN REQUEST</h2>
+                <div class="form-group">
+                    <textarea id="mesh-message" placeholder="e.g., MEDICAL EMERGENCY AT SECTOR 7" rows="5"></textarea>
+                </div>
+                <div class="form-group">
+                    <input type="text" id="mesh-location" placeholder="Location (e.g. Sector 7, Block B)">
+                </div>
+                <button id="send-mesh-btn" class="btn-mesh-submit">Send via Mesh</button>
+            </div>
+
+            <!-- Column 2: Network Mesh Diagram -->
+            <div class="card network-card">
+                <h2>NETWORK MESH</h2>
+                <div class="nodes-wrapper">
+                    <div class="node-box" id="node-citizen">
+                        <div class="node-icon">👤</div>
+                        <span class="node-name">Citizen</span>
+                    </div>
+                    <div class="hop-arrow" id="arrow-1">➔</div>
+                    <div class="node-box" id="node-a">
+                        <div class="node-icon">📡</div>
+                        <span class="node-name">Node A</span>
+                    </div>
+                    <div class="hop-arrow" id="arrow-2">➔</div>
+                    <div class="node-box" id="node-b">
+                        <div class="node-icon">📡</div>
+                        <span class="node-name">Node B</span>
+                    </div>
+                    <div class="hop-arrow" id="arrow-3">➔</div>
+                    <div class="node-box" id="node-responder">
+                        <div class="node-icon">🚑</div>
+                        <span class="node-name">Responder</span>
+                    </div>
+                </div>
+                <div class="mesh-status-pill" id="mesh-status">Ready to transmit...</div>
+            </div>
+
+            <!-- Column 3: Communication Log Terminal -->
+            <div class="card log-card">
+                <h2>COMMUNICATION LOG</h2>
+                <div class="terminal-box" id="terminal-log">
+                    <div class="log-line text-dim">System initialized.</div>
+                    <div class="log-line text-dim">Waiting for message...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Section: Previous Mesh Requests -->
+        <section class="previous-requests-section">
+            <h2>PREVIOUS MESH REQUESTS</h2>
+            <div id="mesh-requests-list" class="mesh-list-container">
+                <div class="empty-state">
+                    <p>No previous requests found.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="store.js"></script>
+    <script src="mesh.js"></script>
+</body>
+</html>
